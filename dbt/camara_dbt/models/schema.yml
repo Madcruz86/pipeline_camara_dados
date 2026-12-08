@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fato_despesas
+    columns:
+      - name: data_despesa
+        tests:
+          - not_null
+      - name: valor_liquido
+        tests:
+          - not_null

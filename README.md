@@ -18,27 +18,6 @@ O fluxo de dados foi construído em camada (Medallion Architecture):
 2. **Tratamento (Silver):** Job em Pyspark lê os dados brutos, aplica tipagem (Decimal, Date), remove duplicatas e salva em formato Parquet (otimizado para leitura).
 3. **Modelagem (Gold):** Utilização do dbt para criar modelos dimenssionais (Star schema) no PostgreSQL, transformando os dados em tabelas de Fato e dimensão prontas para consumo analítico.
 
-flowchart LR
-    A[API Câmara<br/>Dados Abertos] -->|Python + requests| B[(AWS S3<br/>Raw / Bronze)]
-    B -->|PySpark| C[(AWS S3<br/>Silver - Parquet)]
-    C -->|Pandas + SQLAlchemy| D[(PostgreSQL<br/>via Docker)]
-    D -->|dbt run| E[(Gold<br/>Fato + Dimensão)]
-    E -->|dbt test| F{Qualidade OK?}
-    F -->|Sim| G[Dashboard / Consumo]
-    F -->|Não| H[Alerta e Correção]
-    
-    classDef source fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
-    classDef bronze fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    classDef silver fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    classDef gold fill:#fce4ec,stroke:#c2185b,stroke-width:2px
-    classDef db fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    
-    class A source
-    class B bronze
-    class C silver
-    class D db
-    class E gold
-
 ## Como executar
 1. Clone o repositório.
 2. Crie um ambiente virtual e instale as dependências:

@@ -11,7 +11,7 @@ Pipeline de Engenharia de Dados end-to-end que extrai, transforma e modela dados
 - **Qualidade de Dados:** Testes dbt
 
 ## Arquitetura
-
+![Arquitetura do Pipeline na AWS](docs/arquitetura.png)
 O fluxo de dados foi construído em camada (Medallion Architecture):
 
 1. **Ingestão (RAW/Bronze):** Script em Python consome API da Câmara de deputados, lida com paginação e salva os dados brutos em JSON no Amazon S3.
